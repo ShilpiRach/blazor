@@ -1,0 +1,38 @@
+@page "/form"
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Form</PageTitle>
+
+<h1>Enhanced form with antiforgery</h1>
+<p>Submits with Blazor enhanced form handling. <code>EditForm</code> renders the antiforgery token.</p>
+
+<EditForm Model="Model" FormName="greeting" OnValidSubmit="Submit" Enhance>
+    <DataAnnotationsValidator />
+    <label for="name">Name (1&ndash;40 characters)</label>
+    <InputText id="name" @bind-Value="Model!.Name" />
+    <button type="submit">Send</button>
+    <ValidationMessage For="() => Model!.Name" />
+</EditForm>
+
+@if (received is not null)
+{
+    <p role="status" id="result">Form received: @received</p>
+}
+
+@code {
+    [SupplyParameterFromForm(FormName = "greeting")]
+    private GreetingModel? Model { get; set; }
+
+    private string? received;
+
+    protected override void OnInitialized() => Model ??= new();
+
+    private void Submit() => received = Model!.Name!.Trim();
+
+    public sealed class GreetingModel
+    {
+        [Required]
+        [StringLength(40, MinimumLength = 1)]
+        public string? Name { get; set; }
+    }
+}

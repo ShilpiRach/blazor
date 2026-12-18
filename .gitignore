@@ -1,0 +1,11 @@
+bin/
+obj/
+out/
+TestResults/
+.vs/
+.vscode/
+*.user
+*.suo
+.env
+.env.*
+appsettings.Local.json

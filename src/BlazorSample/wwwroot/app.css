@@ -1,0 +1,61 @@
+:root {
+    color-scheme: light dark;
+    --accent: #0f6cbd;
+    --border: #8a8886;
+}
+
+html, body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+}
+
+header, main, footer {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+a {
+    color: var(--accent);
+}
+
+h1:focus {
+    outline: none;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+button, input {
+    font: inherit;
+    padding: 0.35rem 0.75rem;
+}
+
+.validation-message {
+    color: #c50f1f;
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    inset: auto 0 0 0;
+    padding: 0.75rem 1.5rem;
+    background: #fde7e9;
+    color: #000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    float: right;
+}

@@ -1,0 +1,21 @@
+@page "/dynamic"
+
+<PageTitle>Dynamic</PageTitle>
+
+<h1>Dynamic server-rendered page</h1>
+<div class="card">
+    <p>Rendered at (UTC): <time id="rendered-at">@renderedAt.ToString("O")</time></p>
+    <p>Render ID: <code id="render-id">@renderId</code></p>
+    <p>Runtime: <code>@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</code></p>
+</div>
+
+@code {
+    private DateTimeOffset renderedAt;
+    private string renderId = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        renderedAt = DateTimeOffset.UtcNow;
+        renderId = Guid.NewGuid().ToString("N");
+    }
+}

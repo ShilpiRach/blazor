@@ -1,0 +1,28 @@
+@page "/streaming"
+@attribute [StreamRendering]
+
+<PageTitle>Streaming</PageTitle>
+
+<h1>Streaming rendering</h1>
+<p>The page shell is sent immediately. The data below is streamed into the same response after about 2 seconds.</p>
+
+<div class="card" id="streamed">
+    @if (loadedAt is null)
+    {
+        <p>Loading streamed data...</p>
+    }
+    else
+    {
+        <p>Streamed data loaded at @loadedAt.Value.ToString("O")</p>
+    }
+</div>
+
+@code {
+    private DateTimeOffset? loadedAt;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(TimeSpan.FromSeconds(2));
+        loadedAt = DateTimeOffset.UtcNow;
+    }
+}

@@ -1,0 +1,20 @@
+@page "/interactive"
+@rendermode InteractiveServer
+
+<PageTitle>Interactive Server</PageTitle>
+
+<h1>Interactive Server counter</h1>
+<p>
+    This component runs on the server. Clicks travel over a SignalR circuit (WebSockets when available),
+    and circuit state lives in this replica's memory.
+</p>
+
+<p role="status">Current count: <strong id="count">@count</strong></p>
+<p>Circuit: <span id="interactive-state">@(RendererInfo.IsInteractive ? "connected" : "prerendered, waiting for circuit")</span></p>
+<button type="button" @onclick="Increment" disabled="@(!RendererInfo.IsInteractive)">Increment</button>
+
+@code {
+    private int count;
+
+    private void Increment() => count++;
+}

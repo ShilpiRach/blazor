@@ -1,0 +1,27 @@
+@page "/products/{Slug}"
+@inject NavigationManager Navigation
+
+@if (product is not null)
+{
+    <PageTitle>@product.Name</PageTitle>
+    <h1>@product.Name</h1>
+    <p>Slug: <code>@product.Slug</code></p>
+    <p>@product.Description</p>
+}
+
+@code {
+    [Parameter]
+    public string Slug { get; set; } = string.Empty;
+
+    private ProductCatalog.Product? product;
+
+    protected override void OnInitialized()
+    {
+        product = ProductCatalog.Find(Slug);
+        if (product is null)
+        {
+            // During static SSR this sets HTTP 404 and renders the Router's NotFoundPage.
+            Navigation.NotFound();
+        }
+    }
+}

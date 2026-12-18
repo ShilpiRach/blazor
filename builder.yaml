@@ -1,0 +1,11 @@
+components:
+  - name: web
+    role: web
+    platform: dotnet
+    platformVersion: "10"
+    path: /
+    build: dotnet publish src/BlazorSample/BlazorSample.csproj -c Release -o "$DESTINATION_DIR"
+    run:
+      port: 8080
+      start: ASPNETCORE_URLS=http://0.0.0.0:8080 dotnet BlazorSample.dll
+      healthCheckPath: /api/health

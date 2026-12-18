@@ -1,0 +1,25 @@
+@page "/"
+
+<PageTitle>Blazor sample</PageTitle>
+
+<h1>Blazor is running</h1>
+<p>
+    A .NET 10 Blazor Web App used to test App Service Builder hosting of static server rendering,
+    streaming rendering, Interactive Server circuits over WebSockets, and antiforgery-protected forms.
+</p>
+
+<h2>Test routes</h2>
+<ul>
+    <li><a href="/dynamic">/dynamic</a> &mdash; static SSR with request-time data</li>
+    <li><a href="/streaming">/streaming</a> &mdash; streaming rendering; data arrives after about 2 seconds</li>
+    <li><a href="/interactive">/interactive</a> &mdash; Interactive Server counter (SignalR over WebSockets)</li>
+    <li><a href="/form">/form</a> &mdash; enhanced form with antiforgery</li>
+    <li><a href="/products/widget-1">/products/widget-1</a> and <a href="/products/widget-2">/products/widget-2</a></li>
+    <li><a href="/products/unknown">/products/unknown</a> &mdash; HTTP 404</li>
+    <li><a href="/missing-page">/missing-page</a> &mdash; custom not-found page</li>
+    <li><a href="/middleware-check">/middleware-check</a> &mdash; <code>x-builder-apps-proxy</code> header</li>
+    <li><a href="/legacy" data-enhance-nav="false">/legacy</a> &mdash; redirect to /</li>
+    <li><a href="/builder-check.txt" data-enhance-nav="false">/builder-check.txt</a> &mdash; static asset from wwwroot</li>
+    <li><a href="/api/health" data-enhance-nav="false">/api/health</a>, <a href="/api/version" data-enhance-nav="false">/api/version</a>, <a href="/api/whoami" data-enhance-nav="false">/api/whoami</a></li>
+    <li><a href="/api/stream" data-enhance-nav="false">/api/stream</a> &mdash; streamed API response</li>
+</ul>
